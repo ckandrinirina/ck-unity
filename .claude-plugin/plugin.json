@@ -3,7 +3,7 @@
   "name": "ck-unity",
   "displayName": "CK Unity",
   "description": "Unity companion for the ck workflow plugins: sets a Unity project up for Claude Code (the Editor bridge, CLAUDE.md rules, git and LFS, Smart Merge, ignored folders), checks it with a doctor, runs EditMode and PlayMode tests and compile checks headless with a compact result, and guards scenes, prefabs, assets and .meta files from hand edits. Engine knowledge comes from Unity's official plugin; ck-unity wires it into ck-code, ck-code-lite and ck-oneshot.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "ckandrinirina",
     "email": "ckandrinirina@gmail.com"
