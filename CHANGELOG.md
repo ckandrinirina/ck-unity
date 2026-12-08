@@ -5,6 +5,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), [Semantic Vers
 
 ## [Unreleased]
 
+## [1.0.1] — 2026-12-08
+
+### Fixed
+- **meta-check**: a path with spaces no longer reads as a duplicate GUID (a real project showed 62 duplicates where there was 1), and the missing-.meta scan runs in one pass (44 s to 0.5 s on 9,000 tracked files).
+- **doctor**: fails on Git LFS pointer stubs checked out without git-lfs (the Editor would import them and write new GUIDs), and on an LFS repo with git-lfs missing; does not ask for Smart Merge when scenes are stored in Git LFS; recognises ck-code's v7 layout (`tasks/`, `docs/architecture/`) for the workflow row.
+
 ## [1.0.0] — 2026-12-08
 
 ### Added
