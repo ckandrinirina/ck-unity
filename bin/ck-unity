@@ -165,6 +165,7 @@ workflow_of() {
   local root="$1" top
   top="$(git -C "$root" rev-parse --show-toplevel 2>/dev/null || echo "$root")"
   if [ -d "$top/_ck-code" ]; then echo ck-code
+  elif [ -f "$top/tasks/VERSION.md" ] && [ -d "$top/docs/architecture" ]; then echo ck-code-v7
   elif [ -d "$top/_ck-code-lite" ]; then echo ck-code-lite
   elif [ -d "$top/.ck-oneshot" ]; then echo ck-oneshot
   else echo none; fi
@@ -416,21 +417,30 @@ meta_scan() {
       [ -e "$t" ] || echo "ORPHAN $m — its asset is gone: delete this .meta too, or restore the asset"
     done
     if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-      git ls-files -- Assets 2>/dev/null | grep -v '\.meta$' | while IFS= read -r f; do
-        hidden_path "$f" && continue
-        [ -e "$f" ] || continue
-        [ -e "$f.meta" ] || echo "MISSING $f — tracked without its .meta: open the Editor to import it, then commit the .meta"
-        d="$(dirname "$f")"
-        while [ "$d" != Assets ] && [ "$d" != . ]; do
-          [ -e "$d.meta" ] || echo "MISSING $d/ — folder without its .meta: open the Editor to import it, then commit the .meta"
-          d="$(dirname "$d")"
-        done
-      done | sort -u
+      # one pass: the .meta files on disk, then each tracked, present asset and its folders
+      { find Assets -name '*.meta' 2>/dev/null; echo "--ck-split--"
+        git ls-files -d -- Assets 2>/dev/null | sed 's/^/--ck-gone--/'
+        git ls-files -- Assets 2>/dev/null | grep -v '\.meta$'; } \
+      | awk '
+          /^--ck-split--$/ { part = 1; next }
+          !part { meta[$0] = 1; next }
+          /^--ck-gone--/ { gone[substr($0, 12)] = 1; next }
+          ($0 in gone) || $0 ~ /(^|\/)\./ || $0 ~ /~(\/|$)/ { next }
+          {
+            if (!(($0 ".meta") in meta)) print "MISSING " $0 " — tracked without its .meta: open the Editor to import it, then commit the .meta"
+            d = $0
+            while (sub(/\/[^\/]*$/, "", d) && d != "Assets") {
+              if ((d in seen)) break
+              seen[d] = 1
+              if (!((d ".meta") in meta)) print "MISSING " d "/ — folder without its .meta: open the Editor to import it, then commit the .meta"
+            }
+          }' | sort -u
     fi
     if [ "$mode" = full ]; then
+      # "<guid><TAB><file>": a path may hold spaces, so the GUID goes first and TAB splits
       find Assets -name '*.meta' -exec grep -H '^guid: ' {} + 2>/dev/null \
-        | sed 's/:guid: */ /' | sort -k2 \
-        | awk '{ if ($2 == g) { if (!shown) { printf "DUPGUID %s %s", g, prev; shown=1 } printf " %s", $1 } else { if (shown) print " — two assets share one GUID: re-import one so Unity gives it a new GUID"; shown=0 } g=$2; prev=$1 }
+        | sed 's/^\(.*\):guid: *\([0-9a-fA-F]*\).*/\2	\1/' | sort \
+        | awk -F'\t' '{ if ($1 == g) { if (!shown) { printf "DUPGUID %s %s", g, prev; shown=1 } printf " | %s", $2 } else { if (shown) print " — two assets share one GUID: re-import one so Unity gives it a new GUID"; shown=0 } g=$1; prev=$2 }
                END { if (shown) print " — two assets share one GUID: re-import one so Unity gives it a new GUID" }'
     fi
   )
@@ -524,7 +534,9 @@ cmd_doctor() {
     if [ -z "$miss" ]; then row OK gitignore "Library/ Temp/ Logs/ UserSettings/ ignored"
     else row FAIL gitignore "not ignored:$miss — /ck-unity:setup adds Unity's .gitignore block"; fi
 
-    if grep -qs 'merge=unityyamlmerge' "$top/.gitattributes" && git -C "$top" config --get merge.unityyamlmerge.driver >/dev/null 2>&1; then
+    if [ "$(git -C "$top" check-attr filter -- "${rel}Assets/x.unity" 2>/dev/null | sed 's/.*: //')" = lfs ]; then
+      row INFO smart-merge "scenes are stored in Git LFS, so UnityYAMLMerge does not apply — scene conflicts are resolved by picking a side"
+    elif grep -qs 'merge=unityyamlmerge' "$top/.gitattributes" && git -C "$top" config --get merge.unityyamlmerge.driver >/dev/null 2>&1; then
       row OK smart-merge "UnityYAMLMerge set for scenes and prefabs"
     else row WARN smart-merge "scene/prefab conflicts merge as plain text — /ck-unity:setup wires UnityYAMLMerge"; fi
 
@@ -535,6 +547,17 @@ cmd_doctor() {
     else row OK lfs "no large file outside LFS"; fi
   else
     row WARN git "not a git repository — no history, no review, no rollback"
+  fi
+
+  # A repo that keeps assets in Git LFS, checked out without git-lfs, holds pointer stubs: the
+  # Editor then imports stubs and writes new .meta files with new GUIDs over them.
+  local stub
+  stub="$(cd "$ROOT" && grep -rlI -m1 '^version https://git-lfs.github.com/spec/v1' ProjectSettings Assets \
+           --include='*.meta' --include='*.asset' --include='*.unity' --include='*.prefab' 2>/dev/null | head -1)"
+  if [ -n "$stub" ]; then
+    row FAIL lfs-stubs "Git LFS pointer stubs checked out ($stub, …) — close the Editor, install git-lfs, then \`git lfs install && git lfs pull\` before opening the project"
+  elif [ -n "$top" ] && grep -qs 'filter=lfs' "$top/.gitattributes" && ! git lfs version >/dev/null 2>&1; then
+    row FAIL lfs-stubs "this repo uses Git LFS but git-lfs is not installed — install it before the next pull"
   fi
 
   meta="$(meta_scan "$ROOT" full)"
@@ -574,6 +597,9 @@ EOF
     ck-code-lite)
       if grep -qs 'ck-unity test' "$base/_ck-code-lite/docs/ARCHITECTURE.md"; then row OK workflow "ck-code-lite commands run ck-unity"
       else row WARN workflow "ck-code-lite's ## Commands do not use ck-unity — /ck-unity:setup writes them"; fi ;;
+    ck-code-v7)
+      if grep -qs 'ck-unity test' "$base/docs/architecture/dev-guide.md"; then row OK workflow "ck-code (v7 layout) dev-guide runs ck-unity"
+      else row WARN workflow "ck-code (v7 layout) docs/architecture/dev-guide.md ## Testing does not use ck-unity — /ck-unity:setup writes it"; fi ;;
     ck-code)
       if grep -qs 'ck-unity test' "$base/_ck-code/docs/architecture/dev-guide.md"; then row OK workflow "ck-code dev-guide runs ck-unity"
       else row WARN workflow "ck-code's dev-guide.md ## Testing does not use ck-unity — /ck-unity:setup writes it"; fi ;;
