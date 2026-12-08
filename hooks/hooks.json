@@ -1,0 +1,37 @@
+{
+  "description": "ck-unity hooks: the mod (hooks module) for the asset guard and the update check, the .meta check after a shell command moves or deletes files in a Unity project, and the bug reporter that spots a crash in this plugin's own scripts",
+  "modules": [
+    "./mod/register.tsx"
+  ],
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}\"/bin/ck-unity meta-check --hook",
+            "timeout": 20
+          },
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}\"/bin/ck-unity-report hook",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}\"/bin/ck-unity-report hook",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

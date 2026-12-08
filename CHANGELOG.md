@@ -1,0 +1,15 @@
+# Changelog
+
+All notable changes to ck-unity are documented here.
+Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [1.0.0] — 2026-12-08
+
+### Added
+- **setup**: makes a Unity project ready for Claude Code in one confirmation — the Editor bridge for its version (Unity's official plugin + CLI on Unity 6+, MCP for Unity on 2021.3–2023), the Unity rules in `CLAUDE.md`, Unity's `.gitignore`, Smart Merge, optional Git LFS, read rules that keep `Library/` and `Temp/` out of context, EditMode/PlayMode test assemblies with one passing test, and the test and build commands of ck-code, ck-code-lite or a ck-oneshot hand-over, with PlayMode tests declared heavy.
+- **doctor**: read-only health check of the same, plus orphan or missing `.meta` files, duplicate GUIDs, leftover one-off editor scripts, and the project's `Library/` size with a pointer to `/ck-tools:disk-clean`.
+- **`ck-unity`**: `test` (batchmode Unity Test Framework with a compact pass/fail summary, `--files` for a task's own test classes per platform), `compile`, `build`, `meta-check`, `doctor`, `detect`, `editor`. Exits 3 when the Editor has the checkout open. Seeds a worktree's `Library/` from the main checkout.
+- **report**: files a bug in ck-unity itself on this repo, scrubbed and only on the user's yes; the shared crash-spotting hook hands crashes in its own scripts over to it.
+- **Hooks**: the asset guard (no text edits of scenes, prefabs, assets, `.meta` files, `ProjectVersion.txt`, `Library/` or `Temp/`), the `.meta` check after shell moves and deletes, and the update check.

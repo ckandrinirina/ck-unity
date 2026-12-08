@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "ck-unity",
+  "displayName": "CK Unity",
+  "description": "Unity companion for the ck workflow plugins: sets a Unity project up for Claude Code (the Editor bridge, CLAUDE.md rules, git and LFS, Smart Merge, ignored folders), checks it with a doctor, runs EditMode and PlayMode tests and compile checks headless with a compact result, and guards scenes, prefabs, assets and .meta files from hand edits. Engine knowledge comes from Unity's official plugin; ck-unity wires it into ck-code, ck-code-lite and ck-oneshot.",
+  "version": "1.0.0",
+  "author": {
+    "name": "ckandrinirina",
+    "email": "ckandrinirina@gmail.com"
+  },
+  "homepage": "https://github.com/ckandrinirina/ck-unity",
+  "repository": "https://github.com/ckandrinirina/ck-unity.git",
+  "keywords": [
+    "unity",
+    "gamedev",
+    "unity-test-framework",
+    "batchmode",
+    "meta-files",
+    "smart-merge",
+    "git-lfs"
+  ],
+  "license": "MIT",
+  "engines": {
+    "claude-code": ">=2.1.287"
+  },
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "yaml_guard": {
+      "type": "boolean",
+      "title": "Asset guard",
+      "description": "Refuse hand edits of Unity's serialized files (.unity, .prefab, .asset, .mat, .meta and the like) and of Library/ and Temp/ in a Unity project; they go through the Editor bridge.",
+      "default": true
+    },
+    "update_check": {
+      "type": "boolean",
+      "title": "Update check",
+      "description": "Toast once and show a row above the prompt when the marketplace serves a newer version of this plugin.",
+      "default": true
+    }
+  }
+}
