@@ -1,6 +1,6 @@
 ---
 name: report
-description: Use when the user says something in ck-unity itself is broken — one of its skills, its `ck-unity` script or its hooks did the wrong thing — and wants it reported, when the ck-unity auto-report hook flagged a crash in its own scripts (`--auto <signature>`), or when a ck-unity guarantee visibly failed in this session. Not for a bug in the user's own project (that is `/ck-tools:gh-issue`). Argument is optional `--auto <signature>` or the user's own words.
+description: Use when something in ck-unity itself is broken — a skill, script, hook or band did the wrong thing — and should be reported, or when its auto-report hook flagged a crash (`--auto`). Not for a bug in the user's own project (use `/ck-tools:gh-issue`).
 argument-hint: "[--auto <signature>] [what you saw]"
 allowed-tools: Bash(ck-unity-report show*) Bash(ck-unity-report dupes*) Bash(ck-unity-report scrub*) Bash(ck-unity-report env*) Bash(${CLAUDE_PLUGIN_ROOT}/bin/ck-unity-report show*) Bash(${CLAUDE_PLUGIN_ROOT}/bin/ck-unity-report dupes*) Bash(${CLAUDE_PLUGIN_ROOT}/bin/ck-unity-report scrub*) Bash(${CLAUDE_PLUGIN_ROOT}/bin/ck-unity-report env*) Read Write Skill
 ---

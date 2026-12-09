@@ -1,6 +1,6 @@
 ---
 name: doctor
-description: Use when checking whether a Unity project is set up right for Claude Code and the ck workflow — Editor found, bridge connected, Force Text and visible .meta files, ignored generated folders, Smart Merge, Git LFS, orphan or missing .meta files and duplicate GUIDs, leftover one-off editor scripts, test assemblies, CLAUDE.md rules and workflow commands — or when Unity tests, compiles or merges misbehave. Read-only. Argument is an optional Unity project path.
+description: Use when checking whether a Unity project is set up right for Claude Code and the ck workflow — Editor, bridge, .meta files, Smart Merge, Git LFS, test assemblies, CLAUDE.md rules — or when Unity tests, compiles or merges misbehave. Read-only.
 argument-hint: "[<unity-project-path>]"
 allowed-tools: Bash(ck-unity *)
 effort: low

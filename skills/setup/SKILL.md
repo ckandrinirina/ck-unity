@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Use when a Unity project should be made ready for Claude Code — picking and installing the Editor bridge for its Unity version, writing the Unity rules into CLAUDE.md, ignoring Library/ and Temp/, Smart Merge and Git LFS, test assemblies — or wired into ck-code, ck-code-lite or ck-oneshot so their builds run Unity tests and compile checks; also when /ck-unity:doctor reports something setup fixes, or after cloning a Unity repo that uses ck-unity. Argument is an optional Unity project path.
+description: Use when a Unity project should be made ready for Claude Code — Editor bridge, Unity rules in CLAUDE.md, ignores, Smart Merge, Git LFS, test assemblies — or wired into ck-code, ck-code-lite or ck-oneshot, or after cloning a repo that uses ck-unity.
 argument-hint: "[<unity-project-path>]"
 allowed-tools: Bash(ck-unity *) Bash(git config *) Bash(git check-ignore *) Bash(git lfs *) Bash(git rev-parse *) Bash(ls *) Bash(mkdir *)
 effort: medium
