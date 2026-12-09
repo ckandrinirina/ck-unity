@@ -5,6 +5,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), [Semantic Vers
 
 ## [Unreleased]
 
+## [1.1.0] — 2026-12-09 (LTS)
+
+Long-term-support release: the marketplace-wide clean-up of what every session and every run pays for. No behaviour change beyond what is listed.
+
+### Changed
+- **all skills**: every description is now 250 characters or fewer (1,408 → 741 characters in total). Descriptions load into every session, and past Claude Code's listing budget they are dropped altogether, which stops a skill from starting on a plain-language request. The triggers stay; the argument lists moved out, since `argument-hint` already carries them.
+
 ## [1.0.1] — 2026-12-08
 
 ### Fixed
