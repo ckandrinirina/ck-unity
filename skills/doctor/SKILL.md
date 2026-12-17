@@ -42,6 +42,5 @@ bridge on this checkout.
 
 ## RULES
 
-- **Read-only** — never fix anything here; name the fix, and `/ck-unity:setup` for those it owns.
-- **Never delete or rewrite a `.meta` file** to clear a meta-check row: the person decides,
-  because a wrong GUID silently breaks every reference to the asset.
+- Read-only: never fix anything here; name the fix, and `/ck-unity:setup` for those it owns.
+- Never delete or rewrite a `.meta` file to clear a meta-check row: the person decides (a wrong GUID silently breaks every reference).

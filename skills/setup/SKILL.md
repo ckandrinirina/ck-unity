@@ -106,12 +106,9 @@ files are left for the person's review or `/ck-code-lite:ship` / `/ck-tools:deli
 
 ## RULES
 
-- **One confirmation, then only what was chosen** — nothing outside the Phase 2 answers.
-- **Never edit a serialized asset, `.meta` or `ProjectSettings/*.asset` by text** — the
-  guard refuses it; those changes go through the bridge or the person's Editor.
-- **Never install a plugin, package or MCP server without the person's yes** in Phase 2,
-  and never pin a bridge package to `#main`.
-- **Never run `git lfs migrate`** or anything else that rewrites history.
-- **Never commit or push.**
-- **Merge, never replace** an existing `.gitignore`, `.gitattributes`, `CLAUDE.md` or
-  `.claude/settings.json`: only the marked block, or the missing entries, change.
+- One confirmation, then only what was chosen: nothing outside the Phase 2 answers.
+- Never edit a serialized asset, `.meta` or `ProjectSettings/*.asset` by text (the guard refuses it); use the bridge or the person's Editor.
+- Never install a plugin, package or MCP server without the person's yes in Phase 2, and never pin a bridge package to `#main`.
+- Never run `git lfs migrate` or anything else that rewrites history.
+- Never commit or push.
+- Merge, never replace, an existing `.gitignore`, `.gitattributes`, `CLAUDE.md` or `.claude/settings.json`: only the marked block, or the missing entries, change.
