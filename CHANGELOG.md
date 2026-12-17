@@ -5,6 +5,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), [Semantic Vers
 
 ## [Unreleased]
 
+## [1.2.0] — 2026-12-17 (LTS)
+
+Long-term-support release: the skills rewritten for current Claude models. No behaviour change.
+
+### Changed
+- **all skills and agents**: each RULES block is one line per rule, pointing to the phase that states it; incident histories became one-clause reasons; and CRITICAL, HARD GATE, STOP and bold-caps emphasis became plain imperatives, which current models follow without over-reacting. Every rule, gate, command, heading, link and output format is unchanged (skills + agents 13.3 → 13.1 KB).
+
 ## [1.1.0] — 2026-12-09 (LTS)
 
 Long-term-support release: the marketplace-wide clean-up of what every session and every run pays for. No behaviour change beyond what is listed.
