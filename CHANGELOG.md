@@ -5,6 +5,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), [Semantic Vers
 
 ## [Unreleased]
 
+## [1.2.1] — 2026-12-22
+
+### Fixed
+- **setup**: skips its task list when the session has neither `TaskCreate` nor `TodoWrite` — the default on Claude 5 models, Opus/Sonnet 5.6 included — instead of searching for them.
+
 ## [1.2.0] — 2026-12-17 (LTS)
 
 Long-term-support release: the skills rewritten for current Claude models. No behaviour change.
