@@ -5,6 +5,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), [Semantic Vers
 
 ## [Unreleased]
 
+## [1.2.2] — 2026-12-22
+
+### Fixed
+- **tests**: the smoke suite no longer depends on the machine it runs on — it drops from PATH every folder with its own `unity` CLI, so `doctor: the Unity plugin without its CLI warns` passes where the Unity plugin's CLI is installed.
+
 ## [1.2.1] — 2026-12-22
 
 ### Fixed
