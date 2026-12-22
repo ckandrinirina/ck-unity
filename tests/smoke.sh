@@ -22,6 +22,9 @@ gitq() { git -c user.email=t@t -c user.name=t "$@"; }
 # $STUB/mode: pass | fail | compile | another. The stub is not named Unity: on a
 # case-insensitive disk that would also answer `command -v unity`. $STUB/ps: what `ps` prints. Calls are logged.
 STUB="$WORK/stub"; mkdir -p "$STUB/bin"
+# The host PATH minus every folder with its own `unity` CLI, so no result depends on the machine.
+HOSTPATH="$(printf '%s\n' "$PATH" | tr ':' '\n' | while IFS= read -r d; do [ -n "$d" ] && [ ! -x "$d/unity" ] && printf '%s:' "$d"; done)"
+HOSTPATH="${HOSTPATH%:}"
 cat >"$STUB/bin/UnityStub" <<'EOF'
 #!/usr/bin/env bash
 printf '%s\n' "$*" >>"$STUB/calls"
@@ -70,7 +73,7 @@ EOF
 chmod +x "$STUB/bin/UnityStub" "$STUB/bin/ps"
 export STUB
 : >"$STUB/ps"
-U() { env HOME="$WORK/home" UNITY_PATH="$STUB/bin/UnityStub" PATH="$STUB/bin:$PATH" "$ROOT/bin/ck-unity" "$@"; }
+U() { env HOME="$WORK/home" UNITY_PATH="$STUB/bin/UnityStub" PATH="$STUB/bin:$HOSTPATH" "$ROOT/bin/ck-unity" "$@"; }
 mkdir -p "$WORK/home"
 
 # A Unity project inside a git repo: /repo/game.
@@ -261,7 +264,7 @@ has "doctor: the Unity plugin without its CLI warns" "no \`unity\` CLI on PATH" 
 printf 'm_EditorVersion: 2022.3.40f1\n' >"$P/ProjectSettings/ProjectVersion.txt"
 out="$(cd "$P" && U doctor)"
 has "doctor: the Unity plugin on 2022 warns it needs Unity 6" "needs Unity 6.0+" "$out"
-has "doctor: missing 2022 editor fails" "FAIL  editor" "$(cd "$P" && env HOME="$WORK/home" UNITY_PATH=/nonexistent PATH="$STUB/bin:$PATH" "$ROOT/bin/ck-unity" doctor)"
+has "doctor: missing 2022 editor fails" "FAIL  editor" "$(cd "$P" && env HOME="$WORK/home" UNITY_PATH=/nonexistent PATH="$STUB/bin:$HOSTPATH" "$ROOT/bin/ck-unity" doctor)"
 
 echo
 echo "passed: $PASS  failed: $FAIL"
