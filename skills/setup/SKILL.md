@@ -23,7 +23,8 @@ below the current folder.
 ## PROGRESS TRACKING
 
 Open a task list as the first action — one task per phase (`TaskCreate`; `TodoWrite` only
-where the session has no `TaskCreate`) — and update it as each phase starts and ends.
+where the session has no `TaskCreate`; with neither, the default on Claude 5 models, skip it and
+never search for them) — and update it as each phase starts and ends.
 
 ## PHASE 1: DETECT
 
